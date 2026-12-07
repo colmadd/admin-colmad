@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #010180;
+  --color-primary-foreground: #ffffff;
+  --color-blue-50: #ececff;
+  --color-blue-100: #d6d6ff;
+  --color-blue-200: #adadff;
+  --color-blue-300: #7a7aff;
+  --color-blue-400: #3d3dcc;
+  --color-blue-500: #1a1aa6;
+  --color-blue-600: #010180;
+  --color-blue-700: #010166;
+  --color-blue-800: #01014d;
+  --color-blue-900: #010133;
+  --color-blue-950: #00001f;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Mobile admin helpers */
+.admin-scroll-x {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+.admin-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+.admin-scroll-x > * {
+  scroll-snap-align: start;
+  flex: 0 0 min(86vw, 20rem);
+}
+@media (min-width: 640px) {
+  .admin-scroll-x {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .admin-scroll-x > * {
+    flex: none;
+    width: auto;
+  }
+}
+@media (min-width: 1280px) {
+  .admin-scroll-x {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.admin-bottom-nav {
+  padding-bottom: max(0.4rem, env(safe-area-inset-bottom, 0px));
+}
